@@ -42,6 +42,14 @@ or QC one's own productions.
 
 ## Version history
 
+- **1.1.0** (2026-12-02) — the skill ships its measurement engine: `scripts/ukur_audio.py` (integrated loudness + true peak from ffmpeg `loudnorm`, pause map from `silencedetect`, speech tempo from a timestamped transcript — exactly the measurements of `references/protokol-ukur.md`). First recorded run: the Fern reference video "How a Pilot Hijacked a Plane" → −14.18 LUFS-I, TP 0.25 dBTP, 3 pauses ≥1.5 s, 134 WPM over a 1,592-word transcript; two consecutive runs produce identical outputs. SKILL.md also states plainly that the recipe consumers (casting-suara, pencipta-bgm-sfx) are not yet published, so recipes currently end as reports.
+- **1.0.1** (2026-12-02) — release hygiene: the internal "F6" code replaced
+  by its actual name (mixed-emotion framework, dominant + leaking, from
+  script-forge §6.5) in SKILL.md and `kosakata-profil.md`; the loudness
+  verdict now requires the production-target context (a file targeted at
+  −18 LUFS is judged against −18 first, not read as FAR against the −14
+  platform reference); the unpublished internal candidate registry is no
+  longer referenced by path. No rule changes.
 - **1.0.0** (2026-12-02) — initial release: merged VO + BGM + SFX analyzer
   in one skill (per the user's merge decision); measurement backbone
   absorbed (rewritten, MIT) from open-source audio-diagnosis and

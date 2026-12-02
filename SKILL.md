@@ -9,6 +9,8 @@ Skill ini **membedah bunyi**: ia mengambil video/audio referensi dan menghasilka
 
 Skill ini **tidak** memproduksi suara (casting/generate VO adalah `casting-suara` dan rantai produksi), **tidak** memilih musik/SFX untuk produksi (itu `pencipta-bgm-sfx`), dan **tidak** menilai QC produksi kami sendiri (itu gerbang produksi masing-masing). Keluarannya adalah *pengetahuan tentang referensi* + resep rekreasi — jembatan ke skill produksi, bukan penggantinya.
 
+**Catatan kejujuran rantai (2026-12-02):** konsumen resep lapis (6) — `casting-suara` dan `pencipta-bgm-sfx` — adalah skill yang **belum terbit** sebagai repo publik. Sampai mereka terbit, resep dari skill ini berakhir sebagai laporan (dikonsumsi manual oleh produksi), bukan serah terima antar-repo. Titik masuk resmi di sisi penulis naskah ada di script-forge §9 (laporan analisis sebagai bahan penulisan).
+
 Prinsip yang mengikat seluruh skill:
 
 1. **Angka dan timestamp hanya dari alat.** Loudness, durasi, jeda, tempo kata, posisi kejadian — semuanya dari keluaran ffmpeg/ASR/pengukuran yang dicatat namanya. Tidak ada timestamp dari ingatan menonton, tidak ada angka dari kesan.
@@ -28,7 +30,7 @@ Prinsip yang mengikat seluruh skill:
 
 ### Tahap 1 — Pengukuran dasar mix (untuk lapis 1)
 
-Dari trek audio utuh, dengan ffmpeg (protokol perintah lengkap: `references/protokol-ukur.md`):
+Dari trek audio utuh, dengan ffmpeg (protokol perintah lengkap: `references/protokol-ukur.md`). **Mesin ukur resmi:** `scripts/ukur_audio.py <media> [--transcript <transkrip-bertimestamp>] [--out audio-metrics.txt]` menjalankan ukur loudness + peta jeda + tempo bicara persis menurut protokol itu (ffmpeg + pustaka standar). Bukti jalan pertama (2026-12-02): video referensi Fern "How a Pilot Hijacked a Plane" → LUFS-I −14,18 · TP 0,25 dBTP · LRA 5,30 LU · 3 jeda ≥1,5 dtk · tempo 134 WPM dari transkrip 1.592 kata; dua kali jalan menghasilkan keluaran identik.
 
 - **Loudness**: `loudnorm` mode ukur / `ebur128` → integrated LUFS (LUFS-I), true peak (dBTP), LRA (LU).
 - **Spektrum kasar**: energi per pita frekuensi (mis. lewat `astats`/analisis spektral per segmen) — cukup untuk menyatakan mix terang/gelap, bed dominan di pita mana; bukan analisis spektral ilmiah.
@@ -68,7 +70,11 @@ Satu berkas per video: `analisis-audio-<slug>.md`, struktur §Format laporan di 
 - Loudness: <LUFS-I> LUFS · TP <dBTP> dBTP · LRA <LU> LU [ffmpeg <mode>]
 - Vonis loudness: <skala 6 tingkat — PASS/CLOSE/ALMOST/WARN/FAR/FAIL — terhadap standar
   yang disebut namanya (baku: normalisasi YouTube ≈ −14 LUFS-I); vonis TP terpisah>
-  (standar + skala: protokol-ukur §10)
+  (standar + skala: protokol-ukur §10). **Wajib dua konteks tertulis:** (a) standar
+  pembanding yang dipilih, dan (b) target loudness produksi asal berkas bila diketahui
+  (dari tabel standar lintas-skill: mis. −18 LUFS untuk keluaran stickman/clipper
+  K1–K8, −16 untuk K9). Berkas yang memang bertarget −18 dinilai pertama-tama terhadap
+  −18; selisihnya dari −14 adalah fakta normalisasi platform, **bukan** vonis FAR.
 - Spektrum kasar: <energi per pita — ringkas>
 - Peta hening: <jumlah hening ≥ ambang> · terpanjang <dtk> di <mm:ss>
 - Durasi bicara vs non-bicara: <dtk / %> [dari transkrip + silencedetect]
@@ -86,7 +92,7 @@ Satu berkas per video: `analisis-audio-<slug>.md`, struktur §Format laporan di 
 - Konsistensi penutur: <satu suara konsisten antar segmen / terasa beberapa — bukti
   angka + dengar; kasus yang dicari: pergantian batch/tool di tengah>
 - Penutur dialog (bila ada): <pembedaan per penutur + batas kejujuran diarization>
-- Emosi & penyampaian per segmen: <dominan + bocor (kerangka F6) — [INFERENSI];
+- Emosi & penyampaian per segmen: <dominan + bocor (kerangka emosi campuran) — [INFERENSI];
   perubahan tempo/volume di klimaks vs eksposisi — dari angka per segmen>
 
 ## (3) Lapis BGM
@@ -136,7 +142,7 @@ Satu berkas per video: `analisis-audio-<slug>.md`, struktur §Format laporan di 
 - **Profil narator adalah sintesis, bukan pengukuran.** Register & karakter (hangat/tegas/datar/berwibawa; nada dasar, energi, tempo, tekstur — lima sumbu kosakata `casting-suara`) ditulis `[INFERENSI]` dan wajib menunjuk angka tahap 2: tempo per segmen, pitch median (bila terukur), energi. Profil tanpa penopang angka tidak ditulis.
 - **Konsistensi penutur diperiksa aktif, bukan diasumsikan.** Bandingkan segmen awal–tengah–akhir: perubahan tempo/pitch/energi yang meloncat di batas segmen bisa berarti pergantian batch, tool, atau penutur sungguhan. Kasus acuan: sebuah narasi produksi pernah tercampur batch lama+baru sehingga satu narator terdengar seperti beberapa orang — pola itulah yang dicari tandanya di referensi (dan ketiadaannya juga temuan). Vonisnya tetap `[INFERENSI]` dari gabungan angka + dengar; jangan mengklaim kepastian identitas penutur dari mix.
 - **Dialog & diarization — batas kejujuran.** Tanpa alat diarization yang benar-benar dijalankan, pembedaan penutur bertumpu pada label transkrip + dengar; nyatakan itu. Jumlah penutur ditulis sebagai perkiraan berlabel, bukan hitungan pasti. Bila alat diarization tersedia dan dipakai, catat alatnya dan perlakukan label penuturnya sebagai keluaran alat (bisa salah — spot-check tetap wajib).
-- **Emosi per segmen memakai kerangka F6** (`pembentuk-naskah` §6.5): **dominan + bocor** — dominan menentukan kesan permukaan segmen, bocor terasa lewat getar/napas/tempo. Keduanya `[INFERENSI]`; yang terukur hanyalah perubahan tempo/volume/pitch yang menopangnya, dan keduanya dilaporkan terpisah supaya pembaca tahu mana angka, mana tafsir.
+- **Emosi per segmen memakai kerangka emosi campuran** (script-forge/`pembentuk-naskah` §6.5): **dominan + bocor** — dominan menentukan kesan permukaan segmen, bocor terasa lewat getar/napas/tempo. Keduanya `[INFERENSI]`; yang terukur hanyalah perubahan tempo/volume/pitch yang menopangnya, dan keduanya dilaporkan terpisah supaya pembaca tahu mana angka, mana tafsir.
 - **Peta jeda dibaca terhadap beat, bukan sebagai daftar kering.** Setiap jeda ≥1,5 detik dijawab: jatuh sebelum apa / sesudah apa (pengungkapan, angka, pergantian bab, pukulan emosi). Jeda di tengah kalimat wajar dan jeda struktural dibedakan.
 
 ### Lapis BGM
@@ -190,13 +196,13 @@ Yang **bukan** urusan skill ini: bedah visual/storyline (itu `video-analyzer` / 
 
 - **Pola presisi & format angka dasar audio**: `video-analyzer` (label bukti, Angka dasar, Tahap 3 metrik audio: loudnorm/ebur128, silencedetect, transkrip terlabel + spot-check 3 titik) — skill ini adalah pendalaman lapis (4)-nya khusus audio, dengan pipeline ukur sendiri (`references/protokol-ukur.md`).
 - **Kosakata profil suara**: `casting-suara` (lima sumbu: fungsi, usia, jenis kelamin, watak→nada/energi/tempo/tekstur, register) — dipakai sebagai kosakata lapis (2), bukan sebagai prosedur casting.
-- **Kerangka emosi**: `pembentuk-naskah` §6.5 + `references/dialog-subtitle-kartu.md` (emosi campuran dominan + bocor, F6).
+- **Kerangka emosi**: `pembentuk-naskah` §6.5 + `references/dialog-subtitle-kartu.md` (emosi campuran dominan + bocor).
 - **Taksonomi kejadian SFX**: taksonomi cue `pencipta-bgm-sfx` / doktrin `musik-sfx.md` clipper (whoosh transisi, pop/ding kartu, impact klimaks, penekanan angka, riser) + taksonomi koreografi `video-sound` — dipakai sebagai kosakata jenis di lapis (4) (`references/kosakata-profil.md`).
 - **Skill saudara**: `script-analyzer` (bedah teks video yang sama — pasangan laporan), `video-analyzer` (bedah video penuh; lapis audionya ringkas, skill ini versi dalamnya), `pencipta-bgm-sfx` + `casting-suara` (tujuan jembatan resep lapis 6).
 
 ### Donor open-source (diserap/disadur 2026-12-02)
 
-Metode donor ditulis ulang dengan kata sendiri ke dalam skill ini; tidak ada kode atau teks donor yang disalin, dan tidak ada repo donor yang dijalankan/dipasang. Registry lengkap: `workspace/riset-analyzer/kandidat-analyzer.md`.
+Metode donor ditulis ulang dengan kata sendiri ke dalam skill ini; tidak ada kode atau teks donor yang disalin, dan tidak ada repo donor yang dijalankan/dipasang. Registry kandidat lengkap disimpan internal oleh pemilik skill (tidak diterbitkan bersama repo ini).
 
 - **clean-audio** — sub-skill dari `hassancs91/claude-youtube-editor` (MIT) — **DISERAP**: protokol diagnosis suara berbasis pengukuran (astats/ebur128/spektrogram → keputusan berdasar tipe masalah) menjadi `references/protokol-ukur.md` §9 + Tahap 2 butir 6, diarahkan ulang dari "membersihkan" menjadi "mendiagnosis & melaporkan".
 - **suggest-sfx** — sub-skill dari repo yang sama (MIT) — **DISERAP**: taksonomi fungsi cue (gerak/tegangan/tekanan/sentak) digabung sebagai sumbu kedua taksonomi jenis SFX + disiplin metadata klip terukur (peak/LUFS) di `references/kosakata-profil.md` §4.

@@ -113,3 +113,5 @@ Skala vonis 6 tingkat (selisih dihitung dari target standar yang dipilih):
 | FAIL | Kegagalan kritis (mis. TP di atas 0 dBTP / clipping nyata) |
 
 Aturan pakai: satu vonis per standar yang dirujuk (standar lain = vonis lain, jangan dicampur); vonis menyatakan *posisi terhadap standar*, bukan mutu artistik; vonis TP ditulis terpisah dari vonis LUFS.
+
+**Konteks target produksi (wajib bila berkasnya keluaran produksi sendiri).** Pipeline produksi kami memakai target yang berbeda dari standar platform: −18 LUFS-I (stickman; clipper K1–K8) dan −16 LUFS-I (clipper K9, keputusan per proyek) — lihat tabel standar lintas-skill di script-forge (`references/standar-lintas-skill.md`). Bila target asal berkas diketahui, vonis utama diucapkan terhadap target itu; standar platform (mis. −14 YouTube) ditulis sebagai konteks kedua. Berkas bertarget −18 yang terbaca −18,1 LUFS adalah PASS terhadap targetnya — jangan divonis FAR hanya karena jauh dari −14.

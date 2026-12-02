@@ -14,7 +14,9 @@ Profil penutur ditulis dalam lima unsur yang sama dengan model casting, supaya r
 
 Karakter ringkas satu baris dirakit dari unsur di atas, mis. "dewasa, hangat, nada menengah-rendah, tempo sedang stabil, tegas lembut" — format yang sama dengan profil tertulis `casting-suara`.
 
-## 2. Emosi per segmen (lapis 2) — kerangka F6
+## 2. Emosi per segmen (lapis 2) — kerangka emosi campuran (dominan + bocor)
+
+Kerangka ini berasal dari script-forge (`pembentuk-naskah` §6.5): satu baris/segmen boleh membawa dua emosi sekaligus — yang dominan di permukaan dan yang bocor lewat penyampaian.
 
 Format: `dominan: <emosi> · bocor: <emosi> (lewat <getar/napas/tempo/volume>)`.
 
