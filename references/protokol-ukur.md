@@ -1,6 +1,6 @@
 # Protokol ukur — audio-analyzer
 
-Perintah dan cara hitung di balik angka laporan. Semua perintah dijalankan pada **salinan kerja** trek audio (ekstrak dari sumber, sumber tidak diubah). Versi alat dicatat di lapis (0) laporan. Status lingkungan saat dokumen ini ditulis (cek 2026-12-02): ffmpeg/ffprobe 8.1.2 tersedia; numpy tersedia di python sistem; librosa **belum** terpasang; venv `~/venv-analyzer` adalah rumah lazim faster-whisper — **verifikasi ulang ketersediaan setiap alat pada hari analisis** dan catat hasilnya; alat yang absen membuat butirnya `[TIDAK TERUKUR]`, bukan diganti cara kira-kira.
+Perintah dan cara hitung di balik angka laporan. Semua perintah dijalankan pada **salinan kerja** trek audio (ekstrak dari sumber, sumber tidak diubah). Versi alat dicatat di lapis (0) laporan. Status lingkungan saat dokumen ini ditulis (cek 2026-12-02): ffmpeg/ffprobe 8.1.2 tersedia; numpy tersedia di python sistem; librosa + faster-whisper + PySceneDetect terpasang di venv `~/venv-analyzer` (sejak 2026-12-02) — librosa adalah mesin `scripts/ukur_nada.py` (§6), faster-whisper mesin transkrip video-analyzer — **verifikasi ulang ketersediaan setiap alat pada hari analisis** dan catat hasilnya; alat yang absen membuat butirnya `[TIDAK TERUKUR]`, bukan diganti cara kira-kira.
 
 ## 1. Ekstrak & metadata
 
@@ -48,11 +48,14 @@ ffmpeg -i audio-kerja.wav -af "asplit[a][b];[a]lowpass=f=250,astats=metadata=1[l
 
 Energi dilaporkan **relatif** (selisih dB antar segmen/jendela), bukan sebagai nilai absolut yang berpura-pura presisi — RMS `astats` bergantung pada rantai berkas dan hanya sah dibandingkan di dalam analisis yang sama.
 
-## 6. Pitch (F0) per segmen — bersyarat
+## 6. Pitch (F0) & tempo ketukan — librosa (`scripts/ukur_nada.py`)
 
-- Hanya bila alat pitch benar-benar terpasang dan berjalan pada hari analisis (mis. librosa `pyin`, aubio, atau Praat — catat nama + versi + metodenya).
-- Keluaran yang dilaporkan: median F0 + rentang (persentil 10–90 lebih jujur daripada min–maks) per segmen, dari jendela VO yang bersih dari musik sekuat yang bisa dipilih; campur musik mengotori estimasi F0 — jendela yang kotor dinyatakan.
-- Alat absen / hasil tidak stabil → butir pitch `[TIDAK TERUKUR]` di laporan + celah di lapis (7). Dilarang menggantinya dengan kesan nada.
+Mesin resmi: `python3 -I scripts/ukur_nada.py <media> [--out nada-metrics.txt]` (librosa; masukan video diekstrak trek audionya dulu oleh skrip). Dua besaran yang sebelumnya bersyarat kini **TERUKUR**:
+
+- **Pitch**: `librosa.pyin` → median F0 + rentang persentil 10–90 (lebih jujur daripada min–maks) dari frame bersuara + rasio frame bersuara. Untuk angka per segmen, jalankan skrip pada potongan segmen (dari `audio-kerja.wav`, §5). Ukur dari jendela VO yang bersih dari musik sekuat yang bisa dipilih; campur musik mengotori estimasi F0 — jendela yang kotor dinyatakan.
+- **Tempo ketukan**: `librosa.beat.beat_track` → BPM + jumlah beat untuk seluruh berkas (bahan jenjang beat di lapis BGM; downbeat tidak diukur alat ini).
+
+**Status label**: angka pitch/tempo dari skrip ini berlabel **`[T]`** — terukur oleh alat, **belum dibandingkan dengan referensi manusia**. Sesudah perbandingan itu dilakukan dan cocok, labelnya naik menjadi `[TERBUKTI-AUDIO]`. Alat absen / hasil tidak stabil → butirnya `[TIDAK TERUKUR]` di laporan + celah di lapis (7). Dilarang menggantinya dengan kesan nada.
 
 ## 7. Level bed & bukti ducking (lapis 5)
 

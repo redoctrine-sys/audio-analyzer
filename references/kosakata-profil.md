@@ -16,7 +16,7 @@ Karakter ringkas satu baris dirakit dari unsur di atas, mis. "dewasa, hangat, na
 
 ## 2. Emosi per segmen (lapis 2) — kerangka emosi campuran (dominan + bocor)
 
-Kerangka ini berasal dari script-forge (`pembentuk-naskah` §6.5): satu baris/segmen boleh membawa dua emosi sekaligus — yang dominan di permukaan dan yang bocor lewat penyampaian.
+Kerangka ini berasal dari script-forge (§6.5): satu baris/segmen boleh membawa dua emosi sekaligus — yang dominan di permukaan dan yang bocor lewat penyampaian.
 
 Format: `dominan: <emosi> · bocor: <emosi> (lewat <getar/napas/tempo/volume>)`.
 

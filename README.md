@@ -42,6 +42,7 @@ or QC one's own productions.
 
 ## Version history
 
+- **1.2.0** (2026-12-02) — pitch & beat tempo are now measured: new `scripts/ukur_nada.py` (librosa, ISC — `pyin` pitch median + 10–90 percentile range, `beat_track` BPM) closes the former `[TIDAK TERUKUR]` pitch/tempo gap; its numbers carry a `[T]` label (tool-measured, not yet validated) until compared against a human reference. Script references renamed to the canonical `script-forge`.
 - **1.1.0** (2026-12-02) — the skill ships its measurement engine: `scripts/ukur_audio.py` (integrated loudness + true peak from ffmpeg `loudnorm`, pause map from `silencedetect`, speech tempo from a timestamped transcript — exactly the measurements of `references/protokol-ukur.md`). First recorded run: the Fern reference video "How a Pilot Hijacked a Plane" → −14.18 LUFS-I, TP 0.25 dBTP, 3 pauses ≥1.5 s, 134 WPM over a 1,592-word transcript; two consecutive runs produce identical outputs. SKILL.md also states plainly that the recipe consumers (casting-suara, pencipta-bgm-sfx) are not yet published, so recipes currently end as reports.
 - **1.0.1** (2026-12-02) — release hygiene: the internal "F6" code replaced
   by its actual name (mixed-emotion framework, dominant + leaking, from
