@@ -39,6 +39,8 @@ ffmpeg -i audio-kerja.wav -af silencedetect=noise=-40dB:d=0.8 -f null -
 
 ## 5. Energi & spektrum kasar per segmen
 
+[T] prosedur spektrum manual belum teruji di lapangan (perbaikan C4/A6, 2026-12-03).
+
 ```bash
 ffmpeg -i <potongan-segmen>.wav -af astats=metadata=1 -f null -
 #   → RMS level / Peak level per berkas; potong per segmen dengan -ss/-to dari audio-kerja.wav
@@ -59,17 +61,21 @@ Mesin resmi: `python3 -I scripts/ukur_nada.py <media> [--out nada-metrics.txt]` 
 
 ## 7. Level bed & bukti ducking (lapis 5)
 
+[T] prosedur ducking manual belum teruji di lapangan (perbaikan C4/A6, 2026-12-03).
+
 - Pilih segmen musik yang sama yang memuat jendela **VO masuk** dan jendela **VO diam** berdekatan. Ukur RMS kedua jendela (butir 5). Selisih konsisten (bed lebih rendah saat VO masuk, berulang di ≥2 tempat) = bukti ducking terukur; satu tempat saja = indikasi, dilabeli `[INFERENSI]`.
 - Selisih VO–bed: RMS jendela VO-bersih vs RMS jendela bed-bersih yang berdekatan di segmen musik yang sama. Tidak ada pasangan jendela yang sah → `[TIDAK TERUKUR]`.
 - Bila stem hasil pemisahan alat tersedia, pengukuran yang sama boleh dijalankan pada stem musik — labeli sebagai pengukuran atas *hasil pisah alat*, bukan atas mix asli.
 
 ## 8. Segmentasi musik & inventaris SFX
 
-Tidak ada perintah tunggal: segmentasi musik = perubahan energi/spektrum (butir 5 per jendela geser) + pendengaran bertimestamp; inventaris SFX = pendengaran bertimestamp yang dicek silang ke peta hening/energi (lonjakan energi sesaat menopang posisi kejadian dampak/transisi). Timestamp kejadian yang hanya dari dengar tetap sah sebagai `[TERBUKTI-AUDIO]` bila bunyinya jelas dan posisinya ditunjuk; yang meragukan dilabeli `[INFERENSI]`.
+Tidak ada perintah tunggal: segmentasi musik = perubahan energi/spektrum (butir 5 per jendela geser) + sumber (a)–(c) prinsip 7; inventaris SFX = kejadian bertimestamp dari sumber (a)–(c) yang dicek silang ke peta hening/energi (lonjakan energi sesaat menopang posisi kejadian dampak/transisi). Timestamp kejadian sah sebagai `[TERBUKTI-AUDIO]` hanya bila posisinya dari alat (onset/energi) dan jenisnya dari (a)–(c) prinsip 7 SKILL.md (alat klasifikasi, Gemini berlabel `[INFERENSI (Gemini)]`, atau telinga manusia yang dinamai); yang meragukan dilabeli `[INFERENSI]`, tanpa sumber (a)–(c) `[TIDAK TERUKUR]` (perbaikan C4/A6, 2026-12-03).
 
 ## 9. Protokol diagnosis karakter suara (untuk lapis 2)
 
 Tujuan butir ini **mendiagnosis dan melaporkan** kondisi trek suara referensi — bukan memperbaikinya. Diagnosis selalu sesudah pengukuran, tidak pernah dari kesan pertama. *(Metode diserap dari sub-skill clean-audio, hassancs91/claude-youtube-editor, MIT, 2026-12-02 — ditulis ulang untuk keperluan analisis.)*
+
+[T] prosedur SNR/spektrogram manual belum teruji di lapangan (perbaikan C4/A6, 2026-12-03).
 
 Langkah ukur:
 

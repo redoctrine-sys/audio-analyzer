@@ -6,7 +6,7 @@ Kosakata tetap supaya label profil antar-laporan konsisten dan bisa dibandingkan
 
 Profil penutur ditulis dalam lima unsur yang sama dengan model casting, supaya resep rekreasi (lapis 6) bisa diserahkan ke `casting-suara` tanpa terjemahan ulang:
 
-- **Nada dasar**: rendah · menengah-rendah · menengah · menengah-tinggi · tinggi (ditopang pitch median bila terukur; tanpa pitch, ditulis dari dengar dan dilabeli kesan).
+- **Nada dasar**: rendah · menengah-rendah · menengah · menengah-tinggi · tinggi (ditopang pitch median bila terukur; tanpa pitch, ditulis dari sumber (a)–(c) prinsip 7 SKILL.md dan dilabeli kesan/`[INFERENSI]`; tanpa ketiganya `[TIDAK TERUKUR]`).
 - **Energi**: tenang · stabil · bersemangat · meledak (ditopang energi per segmen + rentang dinamika).
 - **Tempo**: lambat · sedang · cepat · berubah-ubah (ditopang WPM per segmen — angka dulu, kata sifat kemudian).
 - **Tekstur**: halus · hangat · serak/kasar · breathy/lirih · datar berita.
@@ -29,7 +29,7 @@ Format: `dominan: <emosi> · bocor: <emosi> (lewat <getar/napas/tempo/volume>)`.
 
 Dua tingkat, jangan dicampur:
 
-- **Terukur/terdengar jelas**: rentang segmen, energi relatif, ada/tidak vokal, keluarga bunyi yang jelas (senar tiup penuh / piano tunggal / elektronik / perkusi dominan), tempo perkiraan (angka hanya bila dihitung dari ketukan; selain itu kata: lambat/sedang/cepat berlabel `[INFERENSI]`).
+- **Terukur alat / dari sumber (a)–(c) prinsip 7**: rentang segmen, energi relatif, ada/tidak vokal, keluarga bunyi yang jelas (senar tiup penuh / piano tunggal / elektronik / perkusi dominan), tempo perkiraan (angka hanya bila dihitung dari ketukan; selain itu kata: lambat/sedang/cepat berlabel `[INFERENSI]`).
 - **Mood/genre `[INFERENSI]`**: tegang, melankolis, hangat, heroik, misterius, ringan, dst. + genre kasar bila bunyinya jelas (orkestral sinematik, ambient, lo-fi, tradisional). Satu segmen satu label mood utama; label kedua ditulis sebagai catatan, bukan ditumpuk.
 
 ## 4. Jenis kejadian SFX (lapis 4) — taksonomi tetap
